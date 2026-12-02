@@ -1,12 +1,20 @@
 {
   "name": "@pw-tech/platform-hyper-express",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "tag": "latest",
   "description": "",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "UPGRADE-1.0.0.md"
+  ],
   "scripts": {
-    "build": "tsc -b .",
-    "compile": "tsc --build ./tsconfig.build.json",
+    "clean": "node ./scripts/clean.mjs",
+    "build": "npm run compile",
+    "compile": "npm run clean && tsc --project ./tsconfig.build.json",
+    "prepack": "npm run compile && node ./scripts/verify-package.mjs",
     "start:local": "node --watch-path=./src dist/test.js & tsc -w",
     "start:dev": "npm run build && node dist/index.js",
     "distribute": "npm run build",
