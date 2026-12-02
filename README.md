@@ -62,6 +62,30 @@ npm run lint
 npm run test:integrations    # e2e tests
 ```
 
+## Package build and release
+
+Version `1.0.1` fixes the `1.0.0` package, which was published without the compiled JavaScript and declaration files required by consumers.
+
+- `npm run build` removes stale output and compiles `src/` into `dist/`.
+- `npm pack` runs the build again through `prepack` and verifies the required adapter exports.
+- The published package explicitly includes `dist/`, this README and the `1.0.0` upgrade guide.
+- `dist/index.js` and `dist/index.d.ts` are the runtime and type entry points.
+
+Verify a release before publishing:
+
+```sh
+npm ci
+npm run build
+npm test
+npm pack --dry-run
+```
+
+To test the current checkout in a consuming repository without creating duplicate NestJS peer dependencies, install it as a packed local dependency instead of using `npm link`:
+
+```sh
+npm install --no-save --package-lock=false --install-links /path/to/platform-hyper-express
+```
+
 Found a bug? [Open an issue](https://github.com/tech-pw/platform-hyper-express/issues) with the error trace and route details.
 
 ## License
